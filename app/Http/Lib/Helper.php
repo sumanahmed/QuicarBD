@@ -30,9 +30,13 @@ class Helper
     /**
      * sms send
      */
-    public function smsSend($phone, $msg) {
-        $client = new Client();            
-        $sms    = $client->request("GET", "http://66.45.237.70/api.php?username=01670168919&password=TVZMBN3D&number=". $phone ."&message=".$msg);
+    public function smsSend($mobile, $msg) {
+        // $client = new Client();            
+        // $sms    = $client->request("GET", "http://66.45.237.70/api.php?username=01670168919&password=TVZMBN3D&number=". $mobile ."&message=".$msg);
+
+        $client = new Client(['verify' => false ]);
+        $msg    = urlencode($msg);
+        $client->request("GET", "http://bulksmsbd.net/api/smsapi?api_key=mc6PKSflf1qry1Z36KHP&type=text&senderid=QUICAR&number=". $mobile ."&message=". $msg);
     }
 
     /**
